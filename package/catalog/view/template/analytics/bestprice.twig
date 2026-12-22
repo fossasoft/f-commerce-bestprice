@@ -1,0 +1,44 @@
+{% if badge %}<script async src="https://scripts.bestprice.gr/badge.js"></script>{% endif %}
+{% if config.key %}
+<script type="text/javascript">
+(function() {
+    var config = {{ config|json_encode(15) }};
+
+    window.__bp360 = 'bp';
+    window.bp = window.bp || function() { (window.bp.q = window.bp.q || []).push(arguments); };
+
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://360.bestprice.gr/360.js';
+    script.charset = 'utf-8';
+    document.head.appendChild(script);
+
+    bp('connect', config.key);
+
+    fc.onTrack(function(e) {
+        if (e.event != 'purchase') {
+            return;
+        }
+
+        // The products first, then their order
+        bp('addProduct', $.map(e.items, function(item) {
+            return {
+                orderId: String(e.order_id),
+                productId: String(item[config.item] || item.product_id),
+                title: item.name,
+                price: Number(item.price).toFixed(2),
+                quantity: item.quantity
+            };
+        }));
+
+        bp('addOrder', {
+            orderId: String(e.order_id),
+            revenue: (e.value - (config.order.fee || 0)).toFixed(2),
+            tax: Number(e.tax).toFixed(2),
+            shipping: Number(e.shipping).toFixed(2),
+            currency: e.currency == 'EUR' ? 'euro' : e.currency
+        });
+    });
+})();
+</script>
+{% endif %}
