@@ -1,9 +1,10 @@
 {
   "name": "BestPrice",
   "code": "bestprice",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "author": "Fossasoft",
   "link": "https://github.com/fossasoft/f-commerce-bestprice",
   "description": "Product feed for BestPrice, order tracking with BestPrice 360 and the BestPrice badge.",
-  "update": "github:fossasoft/f-commerce-bestprice"
+  "update": "github:fossasoft/f-commerce-bestprice",
+  "fcommerce": {"min": "2.9.0", "tested": "3.11.0"}
 }
